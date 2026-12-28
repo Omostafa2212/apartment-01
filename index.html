@@ -126,17 +126,17 @@ const $=i=>document.getElementById(i),stage=$('stage');
 const P=(x,y,z=0)=>new T.Vector3(x/100,z/100,-y/100);
 const VIEWS=[
 {id:'all',n:'Overview',p:[735,-420,1500],l:[735,440,0]},
-{id:'reception',n:'Reception',p:[800,560,150],l:[250,720,116],m:[330,740,112]},
-{id:'dining',n:'Dining',p:[560,775,150],l:[900,590,114],m:[850,610,122]},
-{id:'hall',n:'Entrance',p:[1175,790,155],l:[600,670,118],m:[700,665,120]},
-{id:'living',n:'Living room',p:[545,325,152],l:[745,95,98],m:[770,110,90],b:{p:[620,328,154],l:[722,62,92],m:[735,60,90]}},
-{id:'tv',n:'TV wall',p:[712,160,148],l:[457,232,118],b:{p:[722,62,150],l:[680,347,112],m:[715,347,112]}},
-{id:'lazyboy',n:'Lazy Boy',p:[640,55,150],l:[690,330,72],m:[760,300,70],b:{p:[742,262,150],l:[505,196,58],m:[520,203,55]}},
-{id:'bar',n:'Kitchen bar',p:[765,822,155],l:[1000,640,120],m:[985,650,128]},
-{id:'kitchen',n:'Kitchen',p:[1122,612,155],l:[1335,572,96],m:[1330,560,95]},
-{id:'master',n:'Master bedroom',p:[442,418,155],l:[170,190,100]},
-{id:'kids',n:'Kids’ bedroom',p:[1066,408,158],l:[1285,262,62]},
-{id:'bath',n:'Bathroom',p:[914,334,156],l:[968,150,84]}];
+{id:'reception',n:'Reception',p:[800,560,145],l:[250,720,145],m:[330,740,145]},
+{id:'dining',n:'Dining',p:[560,775,145],l:[900,590,145],m:[850,610,145]},
+{id:'hall',n:'Entrance',p:[1112,806,145],l:[600,690,145],m:[700,665,145]},
+{id:'living',n:'Living room',p:[545,325,145],l:[745,95,145],m:[770,110,145],b:{p:[620,328,145],l:[722,62,145],m:[735,60,145]}},
+{id:'tv',n:'TV wall',p:[712,160,145],l:[457,232,145],b:{p:[722,62,145],l:[680,347,145],m:[715,347,145]}},
+{id:'lazyboy',n:'Lazy Boy',p:[640,55,145],l:[690,330,145],m:[760,300,145],b:{p:[742,262,145],l:[505,196,145],m:[520,203,145]}},
+{id:'bar',n:'Kitchen bar',p:[765,822,145],l:[1000,640,145],m:[985,650,145]},
+{id:'kitchen',n:'Kitchen',p:[1122,612,145],l:[1335,572,145],m:[1330,560,145]},
+{id:'master',n:'Master bedroom',p:[442,418,145],l:[170,190,145]},
+{id:'kids',n:'Kids’ bedroom',p:[1066,408,145],l:[1285,262,145]},
+{id:'bath',n:'Bathroom',p:[914,334,145],l:[968,150,145]}];
 const ROOMS=[['Reception',330,690],['Dining',830,640],['Entrance',1130,790],['Kitchen',1250,600],['Corridor',735,415],['Master bedroom',230,330],['Living room',690,170],['Bathroom',925,245],['Kids’ bedroom',1130,330],['Balcony',87,669],['Closed balcony',375,64]];
 
 // same highlight roll-off as the renders
@@ -255,7 +255,7 @@ let last=0;function frame(now){requestAnimationFrame(frame);const dt=Math.min((n
  swing(dt);if(dirty){dirty=false;if(capture)grab();draw();for(const l of labs)put(l.d,l.p,!inside);}}
 addEventListener('resize',size);
 
-const bar=document.querySelector('#load i'),FILES={1:['flat.bin',8045373],2:['flat2.bin',8649102]},OPTS=[...document.querySelectorAll('[data-o]')];
+const bar=document.querySelector('#load i'),FILES={1:['flat.bin',8664219],2:['flat2.bin',8649102]},OPTS=[...document.querySelectorAll('[data-o]')];
 async function pull(u,size,tick){const r=await fetch(u);if(!r.ok)throw Error(r.status);const rd=r.body.getReader(),b=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;b.push(value);n+=value.length;tick(Math.min(96,n/size*100));}
  const f=new Uint8Array(await new Blob(b).arrayBuffer());return f[0]===31&&f[1]===139?await gunzip(f):f;}
 async function fetchModel(o,tick){const d=await pull(...FILES[o],tick);if(SETS[opt])SETS[opt].root.visible=false;fresh();build(d);keep(o);if(o===2&&(VAR.k||VAR.l))await addVariants(()=>{});}
@@ -277,7 +277,7 @@ let busy=false;async function setOption(o){if(busy||o===opt||!ready)return;const
 for(const b of OPTS)b.onclick=()=>setOption(+b.dataset.o);
 async function load(){const u=new URLSearchParams(location.search);opt=u.get('option')==='2'?2:1;VAR.k=u.get('marble')==='black'?1:0;VAR.l=u.get('living')==='2'?1:0;await fetchModel(opt,p=>bar.style.setProperty('--p',p+'%'));use(opt);mark();markVar();shots(opt);size();const w=()=>VIEWS.find(v=>v.id===location.hash.slice(1))||VIEWS[0];go(w());addEventListener('hashchange',()=>go(w()));ready=true;$('load').hidden=true;requestAnimationFrame(frame);}
 // ---------- cover and gallery
-const ALL={1:[['bath','Bathroom'],['bath2','Walk-in shower'],['sheet1','Plan'],['sheet2','Bathroom and living dimensions'],['sheet3','Wall panel dimensions'],['sheet6','Living room TV wall dimensions'],['sheet7','Kitchen bar and artwork dimensions'],['sheet8','Ceiling, lights, curtains, switches and sockets']],2:[['o2_bath','Bathroom, one tile on all walls'],['o2_bath2','Walk-in shower'],['sheet4','Option 2 dimensions'],['sheet5','Living room, TV by the door: dimensions'],['sheet7','Kitchen bar and artwork dimensions'],['sheet8','Ceiling, lights, curtains, switches and sockets']]};let SHOTS=[],at=0,back=null;
+const ALL={1:[['sheet1','Plan'],['sheet2','Bathroom and living dimensions'],['sheet3','Wall panel dimensions'],['sheet6','Living room TV wall dimensions'],['sheet7','Kitchen bar and artwork dimensions'],['sheet8','Ceiling, lights, curtains, switches and sockets']],2:[['sheet4','Option 2 dimensions'],['sheet5','Living room, TV by the door: dimensions'],['sheet7','Kitchen bar and artwork dimensions'],['sheet8','Ceiling, lights, curtains, switches and sockets']]};let SHOTS=[],at=0,back=null;
 function shots(o){SHOTS=ALL[o];$('grid').replaceChildren();for(const x of document.querySelectorAll('[data-g]'))x.setAttribute('aria-pressed',+x.dataset.g===o);SHOTS.forEach(([f,n],i)=>{const b=document.createElement('button'),m=new Image(),c=document.createElement('span');m.loading='lazy';m.src='img/'+f+'_s.webp';m.alt=n;if(f.startsWith('sheet'))m.className='sheet';c.textContent=n;b.append(m,c);b.onclick=()=>{back=b;show(i);};$('grid').append(b);});}
 for(const x of document.querySelectorAll('[data-g]'))x.onclick=()=>shots(+x.dataset.g);shots(new URLSearchParams(location.search).get('option')==='2'?2:1);
 function show(i){at=(i+SHOTS.length)%SHOTS.length;const[f,n]=SHOTS[at],m=$('big').querySelector('img'),p=$('big').querySelector('p');m.src='img/'+f+'.webp';m.alt=n;p.textContent=n;$('big').hidden=false;$('bX').focus();}
